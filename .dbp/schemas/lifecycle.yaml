@@ -1,0 +1,60 @@
+# DBP lifecycle states and transitions
+
+primary_states:
+  - INITIATED
+  - DISCOVERY
+  - PROBLEM_DEFINED
+  - BUSINESS_DEFINED
+  - PRODUCT_DEFINED
+  - REQUIREMENTS_DEFINED
+  - VALIDATING
+  - READY_FOR_DEVELOPMENT
+  - HANDED_OFF
+
+primary_transitions:
+  - from: INITIATED
+    to: DISCOVERY
+  - from: DISCOVERY
+    to: PROBLEM_DEFINED
+  - from: PROBLEM_DEFINED
+    to: BUSINESS_DEFINED
+  - from: BUSINESS_DEFINED
+    to: PRODUCT_DEFINED
+  - from: PRODUCT_DEFINED
+    to: REQUIREMENTS_DEFINED
+  - from: REQUIREMENTS_DEFINED
+    to: VALIDATING
+  - from: VALIDATING
+    to: READY_FOR_DEVELOPMENT
+    requires_human_approval: true
+    blockers_disallowed:
+      - critical_contradictions
+      - blocking_open_questions
+  - from: READY_FOR_DEVELOPMENT
+    to: HANDED_OFF
+
+change_overlay_states:
+  - CHANGE_IN_PROGRESS
+  - IMPACT_ANALYSIS
+  - HUMAN_REVIEW
+  - REVALIDATING
+
+change_transitions:
+  - from: ANY_PRIMARY_STATE
+    to: CHANGE_IN_PROGRESS
+  - from: CHANGE_IN_PROGRESS
+    to: IMPACT_ANALYSIS
+  - from: IMPACT_ANALYSIS
+    to: HUMAN_REVIEW
+  - from: HUMAN_REVIEW
+    to: REJECT
+    result: return_to_prior_or_mark_change_rejected
+  - from: HUMAN_REVIEW
+    to: REVALIDATING
+    requires_human_approval: true
+  - from: REVALIDATING
+    to: APPROPRIATE_PRIMARY_STATE
+
+notes:
+  - Pivot is a change_type, not a permanent primary state.
+  - dbp.yaml mirrors status as a derived index.

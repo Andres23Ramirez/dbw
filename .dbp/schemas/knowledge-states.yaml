@@ -1,0 +1,39 @@
+# Knowledge kinds and forbidden silent transitions
+
+knowledge_states:
+  - known_fact
+  - assumption_hypothesis
+  - proposed
+  - decided
+  - unknown
+  - rejected
+  - superseded
+
+display_labels:
+  known_fact: "Known / Fact"
+  assumption_hypothesis: "Assumption / Hypothesis"
+  proposed: "Proposed"
+  decided: "Decided"
+  unknown: "Unknown"
+  rejected: "Rejected"
+  superseded: "Superseded"
+
+forbidden_silent_transitions:
+  - from: assumption_hypothesis
+    to: known_fact
+  - from: proposed
+    to: decided
+  - from: unknown
+    to: known_fact
+
+allowed_with_human_approval:
+  - from: proposed
+    to: decided
+  - from: assumption_hypothesis
+    to: known_fact
+    requires: supporting_evidence_and_explicit_approval
+
+rules:
+  - Prefer explicit unknown over fabricated certainty.
+  - Decisions are recorded as DEC-* artifacts.
+  - Superseded decisions are preserved, not deleted.

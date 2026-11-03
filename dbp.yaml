@@ -1,0 +1,35 @@
+# Derived DBP status index — NOT the source of truth.
+# Update from project-state artifacts under business/, product/, knowledge/,
+# decisions/, changes/, requirements/, and validation/.
+
+version: "0.1"
+status: initiated
+
+domains:
+  business:
+    status: not_started
+  product:
+    status: not_started
+  requirements:
+    status: not_started
+  validation:
+    status: not_started
+
+confidence:
+  customer: unknown
+  problem: unknown
+  pricing: unknown
+  revenue_model: unknown
+
+readiness:
+  status: not_ready
+  blockers: 0
+
+counts:
+  evidence: 0
+  insights: 0
+  assumptions: 0
+  decisions: 0
+  changes: 0
+  requirements: 0
+  risks: 0

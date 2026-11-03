@@ -1,0 +1,41 @@
+# DAP lifecycle (documentation-grade)
+
+primary_states:
+  - DAP_INITIATED
+  - STACK_WIZARD
+  - STACK_DEFINED
+  - ARCHITECTURE_DEFINED
+  - CONTRACTS_DEFINED
+  - STANDARDS_DEFINED
+  - DEPLOYMENT_DEFINED
+  - VALIDATING
+  - READY_FOR_DWP
+  - HANDED_OFF_TO_DWP
+
+primary_transitions:
+  - from: DAP_INITIATED
+    to: STACK_WIZARD
+  - from: STACK_WIZARD
+    to: STACK_DEFINED
+  - from: STACK_DEFINED
+    to: ARCHITECTURE_DEFINED
+  - from: ARCHITECTURE_DEFINED
+    to: CONTRACTS_DEFINED
+  - from: CONTRACTS_DEFINED
+    to: STANDARDS_DEFINED
+  - from: STANDARDS_DEFINED
+    to: DEPLOYMENT_DEFINED
+  - from: DEPLOYMENT_DEFINED
+    to: VALIDATING
+  - from: VALIDATING
+    to: READY_FOR_DWP
+    requires_human_approval: true
+  - from: READY_FOR_DWP
+    to: HANDED_OFF_TO_DWP
+
+precondition:
+  dbp_readiness: ready_for_development_or_handed_off
+
+notes:
+  - DAP does not rewrite official DWP.
+  - Feature coding belongs to DWP after READY_FOR_DWP.

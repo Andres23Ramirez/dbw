@@ -1,0 +1,33 @@
+# Deep Work Plan working state (official DWP convention)
+.dwp/plans/
+.dwp/drafts/
+
+# Scratch / temp
+tmp/
+*.tmp
+*.temp
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs and local env
+*.log
+.env
+.env.*
+!.env.example
+
+# Node / common build artifacts (stack not selected yet; ignore preemptively)
+node_modules/
+dist/
+build/
+coverage/
+.cache/

@@ -1,0 +1,44 @@
+# Common artifact metadata (documentation-grade schema)
+
+id_pattern: "^[A-Z]{2,4}-[0-9]{3,}$"
+
+required_fields:
+  - id
+  - type
+  - status
+  - created_at
+  - updated_at
+
+field_types:
+  id: string
+  type: string
+  status: string
+  created_at: date  # YYYY-MM-DD
+  updated_at: date  # YYYY-MM-DD
+
+id_prefixes:
+  EVD: evidence
+  INS: insight
+  ASM: assumption
+  DEC: decision
+  CHG: change
+  PRB: problem
+  CUS: customer
+  PER: persona
+  PRD: product
+  JRN: journey
+  CAP: capability
+  FTR: feature
+  REQ: requirement
+  RSK: risk
+  MVP: mvp
+  OOS: out_of_scope
+  BM: business_model
+  MKT: market
+
+notes:
+  - Schemas are for future validation; they are not an executable engine yet.
+  - Overview/index markdown files may use lighter frontmatter.
+  - Human-iteration Markdown must include Spanish then English sections in the same file.
+  - Agents read English sections only (agent_locale: en) unless a human requests Spanish sync.
+  - Optional frontmatter: agent_locale: en

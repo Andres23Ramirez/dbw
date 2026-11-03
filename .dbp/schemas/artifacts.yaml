@@ -1,0 +1,237 @@
+# Per-artifact field and status definitions (documentation-grade)
+
+evidence:
+  type: evidence
+  prefix: EVD
+  required:
+    - id
+    - type
+    - status
+    - created_at
+    - updated_at
+  optional:
+    - source
+    - confidence
+    - related_insights
+    - related_assumptions
+    - related_decisions
+  statuses:
+    - draft
+    - accepted
+    - disputed
+    - rejected
+    - superseded
+  confidence:
+    - low
+    - medium
+    - high
+
+insight:
+  type: insight
+  prefix: INS
+  required:
+    - id
+    - type
+    - status
+    - created_at
+    - updated_at
+  optional:
+    - source_evidence
+    - related_assumptions
+  statuses:
+    - proposed
+    - accepted
+    - rejected
+    - superseded
+
+assumption:
+  type: assumption
+  prefix: ASM
+  required:
+    - id
+    - type
+    - status
+    - created_at
+    - updated_at
+  optional:
+    - confidence
+    - impact
+    - related_evidence
+    - related_decisions
+  statuses:
+    - open
+    - validating
+    - validated
+    - invalidated
+    - superseded
+  confidence:
+    - low
+    - medium
+    - high
+  impact:
+    - low
+    - medium
+    - high
+
+decision:
+  type: decision
+  prefix: DEC
+  required:
+    - id
+    - type
+    - status
+    - created_at
+    - updated_at
+  optional:
+    - approvers
+    - related_evidence
+    - related_assumptions
+    - supersedes
+    - superseded_by
+  statuses:
+    - proposed
+    - under_review
+    - approved
+    - rejected
+    - superseded
+
+change:
+  type: change
+  prefix: CHG
+  required:
+    - id
+    - type
+    - change_type
+    - status
+    - created_at
+    - updated_at
+  optional:
+    - impact
+    - related_evidence
+    - affected_artifacts
+    - dwp_dependencies
+  change_types:
+    - business_change
+    - product_change
+    - requirement_change
+    - pivot
+    - clarification
+    - other
+  statuses:
+    - proposed
+    - impact_analysis
+    - human_review
+    - approved
+    - rejected
+    - implemented
+    - superseded
+  impact:
+    - low
+    - medium
+    - high
+
+problem:
+  type: problem
+  prefix: PRB
+  statuses: [draft, proposed, approved, superseded]
+
+customer:
+  type: customer
+  prefix: CUS
+  statuses: [draft, proposed, approved, superseded]
+
+persona:
+  type: persona
+  prefix: PER
+  statuses: [draft, proposed, approved, deprecated, superseded]
+
+product:
+  type: product
+  prefix: PRD
+  statuses: [draft, proposed, approved, superseded]
+
+journey:
+  type: journey
+  prefix: JRN
+  statuses: [draft, proposed, approved, deprecated, superseded]
+
+capability:
+  type: capability
+  prefix: CAP
+  optional: [mvp, related_decisions, related_features, related_journeys]
+  statuses: [draft, proposed, approved, deprecated, superseded]
+
+feature:
+  type: feature
+  prefix: FTR
+  optional: [mvp, priority, capability, related_requirements, related_decisions]
+  statuses: [draft, proposed, approved, deprecated, superseded]
+  priority: [low, medium, high]
+
+requirement:
+  type: requirement
+  prefix: REQ
+  required:
+    - id
+    - type
+    - status
+    - created_at
+    - updated_at
+  optional:
+    - priority
+    - actor
+    - feature
+    - capability
+    - related_decisions
+    - dependencies
+  statuses:
+    - draft
+    - proposed
+    - approved
+    - implemented
+    - deprecated
+    - superseded
+  priority: [low, medium, high]
+
+risk:
+  type: risk
+  prefix: RSK
+  statuses: [open, mitigating, accepted, closed]
+  severity: [critical, warning, info]
+
+readiness:
+  type: handoff-contract
+  statuses:
+    - not_ready
+    - ready_for_development
+    - handed_off
+  required_when_ready:
+    - dbp_version
+    - approved_decisions
+    - requirements
+  optional:
+    - known_assumptions
+    - known_risks
+    - blockers
+
+relationships:
+  common_link_fields:
+    - related_evidence
+    - related_insights
+    - related_assumptions
+    - related_decisions
+    - related_requirements
+    - related_features
+    - related_capabilities
+    - affected_artifacts
+    - dwp_dependencies
+    - dependencies
+    - supersedes
+    - superseded_by
+  reverse_traceability_example:
+    - REQ
+    - FTR
+    - CAP
+    - DEC
+    - ASM
+    - EVD

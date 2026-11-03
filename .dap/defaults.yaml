@@ -1,0 +1,66 @@
+# Deep Architecture Plan — default wizard choices
+# Humans may override any value. Agents must present defaults explicitly.
+
+version: "0.1"
+
+wizard_steps:
+  - id: repo_shape
+    prompt: "Repository shape"
+    default: monorepo
+    alternatives: [polyrepo]
+  - id: backend
+    prompt: "Backend framework"
+    default: nestjs
+    alternatives: [fastapi, express, other]
+  - id: frontend
+    prompt: "Frontend framework"
+    default: nextjs
+    alternatives: [remix, vite_spa, other]
+  - id: database
+    prompt: "Primary database"
+    default: postgresql
+    alternatives: [mongodb]
+  - id: styling
+    prompt: "UI styling approach"
+    default: tailwindcss
+    alternatives: [css_modules, styled_components, other]
+  - id: backend_deploy
+    prompt: "Backend deployment target"
+    default: fly.io
+    alternatives: [railway, render, aws, other]
+  - id: frontend_deploy
+    prompt: "Frontend deployment target"
+    default: vercel
+    alternatives: [netlify, cloudflare_pages, other]
+
+# No fixed default — agent recommends; human confirms
+recommend:
+  monorepo_tool:
+    when: repo_shape == monorepo
+    suggestion: pnpm_workspaces_turborepo
+    rationale: "Fast installs, simple TS monorepo, good Next+Nest split."
+  api_style:
+    suggestion: rest_openapi
+    rationale: "Clear FE↔BE contract; easy codegen and validation."
+  orm:
+    when_database: postgresql
+    suggestion: prisma
+    rationale: "Strong TypeScript DX with NestJS and PostgreSQL."
+  odm:
+    when_database: mongodb
+    suggestion: mongoose
+    rationale: "Common NestJS + MongoDB pairing."
+  auth:
+    suggestion: authjs_or_clerk
+    rationale: "Pick Auth.js for first-party control; Clerk if speed-to-market matters."
+  testing:
+    suggestion:
+      backend: jest
+      frontend: vitest_playwright
+    rationale: "Nest default Jest; Vitest+Playwright for Next UI and E2E."
+  ci:
+    suggestion: github_actions
+    rationale: "Ubiquitous; easy Fly/Vercel deploy hooks."
+  package_language:
+    suggestion: typescript
+    rationale: "Shared types across Nest and Next in a monorepo."

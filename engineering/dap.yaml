@@ -1,0 +1,36 @@
+# Derived DAP status index — NOT the source of truth.
+# Update from engineering/* artifacts.
+
+version: "0.1"
+status: not_started
+
+dbp_version_ref: "0.1"
+
+wizard:
+  status: not_started
+  current_step: null
+
+domains:
+  stack:
+    status: not_started
+  architecture:
+    status: not_started
+  contracts:
+    status: not_started
+  standards:
+    status: not_started
+  deployment:
+    status: not_started
+
+readiness:
+  status: not_ready
+  blockers: 0
+
+chosen:
+  repo_shape: null
+  backend: null
+  frontend: null
+  database: null
+  styling: null
+  backend_deploy: null
+  frontend_deploy: null
