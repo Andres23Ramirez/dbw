@@ -1,66 +1,269 @@
-# Deep Architecture Plan — default wizard choices
+# Deep Architecture Plan — wizard defaults (delivery-shape aware)
 # Humans may override any value. Agents must present defaults explicitly.
+# Do NOT assume web. Step 1 (initiative_kind) always comes first.
 
-version: "0.1"
+version: "0.2"
 
-wizard_steps:
+# ─── Step 1 (always) ─────────────────────────────────────────────
+initiative_kinds:
+  default: web_app
+  options:
+    - id: web_app
+      label: "Web application (browser UI + usually an API)"
+    - id: api_only
+      label: "API / backend service only"
+    - id: mobile_app
+      label: "Mobile app (iOS/Android)"
+    - id: multiplatform
+      label: "Multiplatform (e.g. mobile + web sharing one API)"
+    - id: desktop_app
+      label: "Desktop application"
+    - id: cli_tool
+      label: "CLI / developer tool"
+    - id: library_sdk
+      label: "Library / SDK (publishable package)"
+    - id: other
+      label: "Other (agent recommends; human confirms)"
+
+# Common first technical step after kind
+common_steps:
   - id: repo_shape
     prompt: "Repository shape"
     default: monorepo
     alternatives: [polyrepo]
-  - id: backend
-    prompt: "Backend framework"
-    default: nestjs
-    alternatives: [fastapi, express, other]
-  - id: frontend
-    prompt: "Frontend framework"
-    default: nextjs
-    alternatives: [remix, vite_spa, other]
-  - id: database
-    prompt: "Primary database"
-    default: postgresql
-    alternatives: [mongodb]
-  - id: styling
-    prompt: "UI styling approach"
-    default: tailwindcss
-    alternatives: [css_modules, styled_components, other]
-  - id: backend_deploy
-    prompt: "Backend deployment target"
-    default: fly.io
-    alternatives: [railway, render, aws, other]
-  - id: frontend_deploy
-    prompt: "Frontend deployment target"
-    default: vercel
-    alternatives: [netlify, cloudflare_pages, other]
+    skip_when: [library_sdk]  # often a single package; still allow override
 
-# No fixed default — agent recommends; human confirms
-recommend:
-  monorepo_tool:
-    when: repo_shape == monorepo
-    suggestion: pnpm_workspaces_turborepo
-    rationale: "Fast installs, simple TS monorepo, good Next+Nest split."
-  api_style:
-    suggestion: rest_openapi
-    rationale: "Clear FE↔BE contract; easy codegen and validation."
-  orm:
-    when_database: postgresql
-    suggestion: prisma
-    rationale: "Strong TypeScript DX with NestJS and PostgreSQL."
-  odm:
-    when_database: mongodb
-    suggestion: mongoose
-    rationale: "Common NestJS + MongoDB pairing."
-  auth:
-    suggestion: authjs_or_clerk
-    rationale: "Pick Auth.js for first-party control; Clerk if speed-to-market matters."
-  testing:
-    suggestion:
-      backend: jest
-      frontend: vitest_playwright
-    rationale: "Nest default Jest; Vitest+Playwright for Next UI and E2E."
-  ci:
-    suggestion: github_actions
-    rationale: "Ubiquitous; easy Fly/Vercel deploy hooks."
-  package_language:
-    suggestion: typescript
-    rationale: "Shared types across Nest and Next in a monorepo."
+# ─── Profiles: which steps apply + defaults ───────────────────────
+profiles:
+  web_app:
+    surfaces: [web, api]
+    steps:
+      - id: backend
+        prompt: "Backend framework"
+        default: nestjs
+        alternatives: [fastapi, express, other]
+      - id: frontend
+        prompt: "Web frontend framework"
+        default: nextjs
+        alternatives: [remix, vite_spa, other]
+      - id: database
+        prompt: "Primary database"
+        default: postgresql
+        alternatives: [mongodb, none]
+      - id: styling
+        prompt: "UI styling approach"
+        default: tailwindcss
+        alternatives: [css_modules, other]
+      - id: backend_deploy
+        prompt: "Backend deployment target"
+        default: fly.io
+        alternatives: [railway, render, aws, other]
+      - id: frontend_deploy
+        prompt: "Frontend deployment target"
+        default: vercel
+        alternatives: [netlify, cloudflare_pages, other]
+    contracts: client_server
+    design_system: required
+    recommend:
+      monorepo_tool: pnpm_workspaces_turborepo
+      package_language: typescript
+      api_style: rest_openapi
+      orm_postgresql: prisma
+      odm_mongodb: mongoose
+      auth: authjs_or_clerk
+      testing: { backend: jest, web: vitest_playwright }
+      ci: github_actions
+
+  api_only:
+    surfaces: [api]
+    steps:
+      - id: backend
+        prompt: "Backend framework"
+        default: nestjs
+        alternatives: [fastapi, express, go_fiber, other]
+      - id: database
+        prompt: "Primary database"
+        default: postgresql
+        alternatives: [mongodb, none]
+      - id: backend_deploy
+        prompt: "API deployment target"
+        default: fly.io
+        alternatives: [railway, render, aws, other]
+    skip: [frontend, mobile, styling, frontend_deploy]
+    contracts: api_public_or_internal
+    design_system: na
+    recommend:
+      monorepo_tool: pnpm_workspaces_turborepo
+      package_language: typescript
+      api_style: rest_openapi
+      orm_postgresql: prisma
+      odm_mongodb: mongoose
+      auth: jwt_or_api_keys
+      testing: { backend: jest }
+      ci: github_actions
+
+  mobile_app:
+    surfaces: [mobile, api]
+    steps:
+      - id: backend
+        prompt: "Backend framework"
+        default: nestjs
+        alternatives: [fastapi, other]
+        optional_note: "Skip only if the app is fully local / BaaS-only (record ADR)."
+      - id: mobile
+        prompt: "Mobile framework"
+        default: expo_react_native
+        alternatives: [flutter, native_swift_kotlin, other]
+      - id: database
+        prompt: "Primary database (server)"
+        default: postgresql
+        alternatives: [mongodb, none, baas_only]
+      - id: backend_deploy
+        prompt: "Backend deployment target"
+        default: fly.io
+        alternatives: [railway, render, aws, other]
+      - id: mobile_distribution
+        prompt: "Mobile distribution"
+        default: eas_app_store_play
+        alternatives: [manual_store, mdms, other]
+    skip: [frontend, styling, frontend_deploy]
+    contracts: client_server
+    design_system: required_mobile
+    recommend:
+      monorepo_tool: pnpm_workspaces_turborepo
+      package_language: typescript
+      api_style: rest_openapi
+      orm_postgresql: prisma
+      auth: authjs_or_clerk_or_supabase_auth
+      testing: { backend: jest, mobile: jest_maestro }
+      ci: github_actions
+
+  multiplatform:
+    surfaces: [mobile, web, api]
+    steps:
+      - id: backend
+        prompt: "Shared backend framework"
+        default: nestjs
+        alternatives: [fastapi, other]
+      - id: mobile
+        prompt: "Mobile framework"
+        default: expo_react_native
+        alternatives: [flutter, other]
+      - id: frontend
+        prompt: "Web frontend framework"
+        default: nextjs
+        alternatives: [remix, vite_spa, other]
+      - id: database
+        prompt: "Primary database"
+        default: postgresql
+        alternatives: [mongodb]
+      - id: styling
+        prompt: "Web UI styling (mobile uses native/RN styles)"
+        default: tailwindcss
+        alternatives: [css_modules, other]
+      - id: backend_deploy
+        prompt: "Backend deployment target"
+        default: fly.io
+        alternatives: [railway, render, aws, other]
+      - id: frontend_deploy
+        prompt: "Web deployment target"
+        default: vercel
+        alternatives: [netlify, cloudflare_pages, other]
+      - id: mobile_distribution
+        prompt: "Mobile distribution"
+        default: eas_app_store_play
+        alternatives: [manual_store, other]
+    contracts: client_server
+    design_system: required_multi
+    recommend:
+      monorepo_tool: pnpm_workspaces_turborepo
+      package_language: typescript
+      api_style: rest_openapi
+      shared_package: packages_shared_types_ui_where_possible
+      orm_postgresql: prisma
+      auth: authjs_or_clerk
+      testing: { backend: jest, web: vitest_playwright, mobile: jest_maestro }
+      ci: github_actions
+
+  desktop_app:
+    surfaces: [desktop, api_optional]
+    steps:
+      - id: desktop
+        prompt: "Desktop framework"
+        default: electron
+        alternatives: [tauri, flutter_desktop, other]
+      - id: backend
+        prompt: "Backend (if any)"
+        default: nestjs
+        alternatives: [none_local_only, fastapi, other]
+      - id: database
+        prompt: "Primary database"
+        default: postgresql
+        alternatives: [sqlite, mongodb, none]
+      - id: styling
+        prompt: "UI styling"
+        default: tailwindcss
+        alternatives: [other]
+      - id: desktop_distribution
+        prompt: "Desktop distribution"
+        default: auto_updates_github_releases
+        alternatives: [stores, other]
+    contracts: optional_client_server
+    design_system: required
+    recommend:
+      package_language: typescript
+      monorepo_tool: pnpm_workspaces_turborepo
+      testing: { desktop: playwright_or_spectron_equiv, backend: jest }
+      ci: github_actions
+
+  cli_tool:
+    surfaces: [cli]
+    steps:
+      - id: cli_runtime
+        prompt: "CLI runtime / language"
+        default: typescript_node
+        alternatives: [go, python, rust, other]
+      - id: packaging
+        prompt: "Distribution"
+        default: npm_package
+        alternatives: [homebrew, binaries, other]
+    skip: [frontend, mobile, styling, frontend_deploy, backend_deploy]
+    contracts: na_or_calls_external_apis
+    design_system: na
+    recommend:
+      package_language: typescript
+      testing: { cli: vitest }
+      ci: github_actions
+
+  library_sdk:
+    surfaces: [library]
+    steps:
+      - id: package_language
+        prompt: "Primary language"
+        default: typescript
+        alternatives: [python, go, rust, other]
+      - id: packaging
+        prompt: "Package registry"
+        default: npm
+        alternatives: [pypi, crates, other]
+    skip: [frontend, mobile, styling, frontend_deploy, backend, backend_deploy, database]
+    contracts: public_api_surface
+    design_system: na
+    recommend:
+      testing: { library: vitest_or_language_default }
+      ci: github_actions
+      repo_shape_override: single_package_ok
+
+  other:
+    surfaces: [unknown]
+    steps: []
+    contracts: recommend
+    design_system: recommend
+    recommend:
+      note: "Agent proposes a profile based on DBP; human confirms before stack steps."
+
+# Global recommend (always ask after profile steps)
+global_recommend:
+  - ci
+  - testing
+  - package_language

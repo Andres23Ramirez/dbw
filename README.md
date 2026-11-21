@@ -108,30 +108,48 @@ Detalle: [`.dbp/templates/bilingual-convention.md`](.dbp/templates/bilingual-con
 
 ## Deep Architecture Plan (DAP)
 
-Paso **intermedio** entre producto aprobado y ejecución DWP. Evita que los agentes inventen arquitectura, estilo de código, contrato FE↔BE o deploy al codear.
+Paso **intermedio** entre producto aprobado y ejecución DWP. Evita que los agentes inventen arquitectura, estilo de código, contratos cliente↔API o deploy al codear.
+
+**El template no asume web.** El wizard empieza por el **tipo de iniciativa**.
 
 ### Qué resuelve
 
-- Forma del repo y stack (wizard tipo CLI, con defaults)
+- Tipo de entrega (API, web, móvil, multiplataforma, desktop, CLI, librería, …)
+- Forma del repo y stack (wizard tipo CLI, defaults **por perfil**)
 - Arquitectura y límites
-- Contrato FE↔BE
-- Estándares de código y design system
-- Baseline de despliegue
+- Contrato cliente↔servidor (o N/A)
+- Estándares de código y design system (o N/A)
+- Baseline de despliegue / distribución
 - ADRs técnicos
 
-### Defaults del wizard (aceptar o cambiar)
+### Paso 1 del wizard — tipo de iniciativa
+
+| Kind | Significado |
+|------|-------------|
+| `web_app` | App web (+ API habitual) |
+| `api_only` | Solo API / backend |
+| `mobile_app` | App móvil |
+| `multiplatform` | p. ej. móvil + web + API compartida |
+| `desktop_app` | Desktop |
+| `cli_tool` | CLI |
+| `library_sdk` | Librería / SDK |
+| `other` | El agente propone; tú confirmas |
+
+Default *mostrado*: `web_app` (cámbialo si vas a multiplataforma, API, etc.).
+
+### Defaults de ejemplo (perfil `web_app`)
 
 | Paso | Default |
 |------|---------|
 | Repo | monorepo |
 | Backend | NestJS |
 | Frontend | Next.js |
-| DB | PostgreSQL (alternativa: MongoDB) |
+| DB | PostgreSQL (alt. MongoDB) |
 | Estilos | Tailwind CSS |
 | Deploy BE | Fly.io |
 | Deploy FE | Vercel |
 
-El resto (herramienta monorepo, ORM, auth, testing, CI, estilo API) lo **recomienda** el agente y lo confirma el humano. Ver [`.dap/defaults.yaml`](.dap/defaults.yaml) y [`.dap/workflows/stack-wizard.md`](.dap/workflows/stack-wizard.md).
+Otros perfiles cambian los pasos (p. ej. `multiplatform` añade Expo + EAS; `api_only` omite UI). El resto (monorepo tool, ORM, auth, testing, CI) se **recomienda** y se confirma. Ver [`.dap/defaults.yaml`](.dap/defaults.yaml) y [`.dap/workflows/stack-wizard.md`](.dap/workflows/stack-wizard.md).
 
 ### Docs
 
@@ -233,8 +251,8 @@ En esta fase **no** hay stack técnico elegido ni agente DBP automatizado: el pr
 ### 5. Entregar a DAP (fundación técnica)
 
 1. Con DBP en `ready_for_development`, arranca [`.dap/workflows/start-dap.md`](.dap/workflows/start-dap.md).  
-2. Recorre el wizard ([stack-wizard](.dap/workflows/stack-wizard.md)): un paso a la vez, defaults arriba.  
-3. Completa arquitectura, contrato FE↔BE, estándares, design system, deploy.  
+2. Recorre el wizard ([stack-wizard](.dap/workflows/stack-wizard.md)): **primero** `initiative_kind`, luego defaults del perfil.  
+3. Completa arquitectura, contrato cliente↔API (o N/A), estándares, design system (o N/A), deploy.  
 4. Aprueba [`engineering/dap-readiness.md`](engineering/dap-readiness.md).  
 
 ### 6. Entregar a DWP (ejecución)
@@ -368,18 +386,36 @@ Details: [`.dbp/templates/bilingual-convention.md`](.dbp/templates/bilingual-con
 
 ## Deep Architecture Plan (DAP)
 
-**Intermediate** step between approved product and DWP execution. Stops agents from inventing architecture, coding style, FE↔BE contracts, or deploy while coding features.
+**Intermediate** step between approved product and DWP execution. Stops agents from inventing architecture, coding style, client↔API contracts, or deploy while coding features.
+
+**This template does not assume web.** The wizard starts with **initiative kind**.
 
 ### What it covers
 
-- Repo shape and stack (CLI-like wizard with defaults)
+- Delivery shape (API, web, mobile, multiplatform, desktop, CLI, library, …)
+- Repo shape and stack (CLI-like wizard, defaults **per profile**)
 - Architecture and boundaries
-- FE↔BE contract
-- Coding standards and design system
-- Deployment baseline
+- Client↔server contract (or N/A)
+- Coding standards and design system (or N/A)
+- Deploy / distribution baseline
 - Technical ADRs
 
-### Wizard defaults (accept or change)
+### Wizard step 1 — initiative kind
+
+| Kind | Meaning |
+|------|---------|
+| `web_app` | Web app (+ usual API) |
+| `api_only` | API / backend only |
+| `mobile_app` | Mobile app |
+| `multiplatform` | e.g. mobile + web + shared API |
+| `desktop_app` | Desktop |
+| `cli_tool` | CLI |
+| `library_sdk` | Library / SDK |
+| `other` | Agent proposes; you confirm |
+
+*Shown* default: `web_app` (change it for multiplatform, API-only, etc.).
+
+### Example defaults (profile `web_app`)
 
 | Step | Default |
 |------|---------|
@@ -391,7 +427,7 @@ Details: [`.dbp/templates/bilingual-convention.md`](.dbp/templates/bilingual-con
 | BE deploy | Fly.io |
 | FE deploy | Vercel |
 
-Everything else (monorepo tool, ORM, auth, testing, CI, API style) is **agent-recommended** then human-confirmed. See [`.dap/defaults.yaml`](.dap/defaults.yaml) and [`.dap/workflows/stack-wizard.md`](.dap/workflows/stack-wizard.md).
+Other profiles change the steps (e.g. `multiplatform` adds Expo + EAS; `api_only` skips UI). Everything else (monorepo tool, ORM, auth, testing, CI) is **recommended** then confirmed. See [`.dap/defaults.yaml`](.dap/defaults.yaml) and [`.dap/workflows/stack-wizard.md`](.dap/workflows/stack-wizard.md).
 
 ### Docs
 
@@ -493,8 +529,8 @@ This phase has **no** chosen tech stack and **no** automated DBP agent—you run
 ### 5. Hand off to DAP (technical foundation)
 
 1. With DBP at `ready_for_development`, start [`.dap/workflows/start-dap.md`](.dap/workflows/start-dap.md).  
-2. Walk the wizard ([stack-wizard](.dap/workflows/stack-wizard.md)): one step at a time, defaults above.  
-3. Complete architecture, FE↔BE contract, standards, design system, deploy.  
+2. Walk the wizard ([stack-wizard](.dap/workflows/stack-wizard.md)): **`initiative_kind` first**, then profile defaults.  
+3. Complete architecture, client↔API contract (or N/A), standards, design system (or N/A), deploy.  
 4. Approve [`engineering/dap-readiness.md`](engineering/dap-readiness.md).  
 
 ### 6. Hand off to DWP (execution)

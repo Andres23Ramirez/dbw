@@ -56,7 +56,7 @@ cat > engineering/dap.yaml <<EOF
 # Derived DAP status index — NOT the source of truth.
 # Update from engineering/* artifacts.
 
-version: "0.1"
+version: "0.2"
 status: not_started
 
 dbp_version_ref: "0.1"
@@ -82,13 +82,17 @@ readiness:
   blockers: 0
 
 chosen:
+  initiative_kind: null
   repo_shape: null
   backend: null
   frontend: null
+  mobile: null
+  desktop: null
   database: null
   styling: null
   backend_deploy: null
   frontend_deploy: null
+  mobile_distribution: null
 EOF
 
 # Light touch on overview: ensure initiative name appears in English summary note area without inventing business facts.

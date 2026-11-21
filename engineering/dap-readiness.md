@@ -27,6 +27,7 @@ Valores: `not_ready` | `ready_for_dwp` | `handed_off_to_dwp`
 
 | Chequeo | Resultado |
 |---------|-----------|
+| `initiative_kind` elegido | _No_ |
 | Stack confirmado | _No_ |
 | Arquitectura documentada | _No_ |
 | Contrato FE↔BE o N/A | _No_ |
@@ -75,6 +76,7 @@ Values: `not_ready` | `ready_for_dwp` | `handed_off_to_dwp`
 
 | Check | Result |
 |-------|--------|
+| `initiative_kind` chosen | _No_ |
 | Stack confirmed | _No_ |
 | Architecture documented | _No_ |
 | FE↔BE contract or N/A | _No_ |

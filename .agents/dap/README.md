@@ -10,7 +10,7 @@ Placeholder for future Deep Architecture Plan agent behavior.
 
 ## Rules
 
-1. Run the stack wizard step-by-step; present defaults; wait for human accept/override.
+1. Run the stack wizard step-by-step; **start with `initiative_kind`** (never assume web); present profile defaults; wait for human accept/override.
 2. Do not invent business decisions — return to DBP.
 3. Do not start feature coding; DAP produces foundation docs (+ optional scaffold only if asked).
 4. Do not rewrite official DWP.

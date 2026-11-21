@@ -77,7 +77,8 @@ Git is the versioned store. Obsidian may be used as an editor; it is not a secon
 
 Do not put databases, APIs, frameworks, languages, or infrastructure into DBP product docs.  
 Do not start feature coding in DAP (wizard + docs; optional scaffold only if human asks).  
-Do not invent stack silently — run the DAP wizard with defaults from [`.dap/defaults.yaml`](.dap/defaults.yaml).
+Do not invent stack silently — run the DAP wizard with defaults from [`.dap/defaults.yaml`](.dap/defaults.yaml).  
+**Do not assume a web app** — always choose `initiative_kind` first (`web_app`, `api_only`, `mobile_app`, `multiplatform`, …).
 
 ### Official DWP is the source of truth for DWP
 

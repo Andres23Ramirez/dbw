@@ -12,7 +12,7 @@ agent_locale: en
 
 ## Español
 
-> Placeholder. Tokens Tailwind, componentes, a11y — o N/A.
+> Placeholder. Tokens/estilos UI (web Tailwind, mobile RN, etc.) — o **N/A** si `api_only` / `cli_tool` / `library_sdk`.
 
 ### Contenido
 
@@ -20,7 +20,7 @@ _TBD_
 
 ## English
 
-> Placeholder. Tailwind tokens, components, a11y — or N/A.
+> Placeholder. UI tokens/styles (web Tailwind, mobile RN, etc.) — or **N/A** for `api_only` / `cli_tool` / `library_sdk`.
 
 ### Content
 

@@ -84,21 +84,41 @@ Human approval is required before `READY_FOR_DWP`.
 
 ---
 
-## 6. Default stack (this template)
+## 6. Delivery shape first, then stack profiles
 
-Stored in [`.dap/defaults.yaml`](.dap/defaults.yaml). Humans may override any step.
+Stored in [`.dap/defaults.yaml`](.dap/defaults.yaml).
 
-| Decision | Default | Common alternatives |
-|----------|---------|---------------------|
-| Repo shape | `monorepo` | `polyrepo` |
-| Backend | `nestjs` | `fastapi`, other |
-| Frontend | `nextjs` | `remix`, other |
-| Database | `postgresql` | `mongodb` |
-| Styling | `tailwindcss` | CSS modules, other |
-| Backend deploy | `fly.io` | Railway, other |
-| Frontend deploy | `vercel` | Netlify, Cloudflare, other |
+**This template is delivery-agnostic.** Agents must not assume a web app.
 
-Items without a fixed default (monorepo tool, ORM, auth, testing, API style, CI) are **agent-recommended** during the wizard and require human confirm/override.
+### Step 1 — Initiative kind
+
+| Kind | Meaning |
+|------|---------|
+| `web_app` | Browser UI (+ usually API) |
+| `api_only` | API / backend service only |
+| `mobile_app` | Mobile (iOS/Android) |
+| `multiplatform` | e.g. mobile + web + shared API |
+| `desktop_app` | Desktop |
+| `cli_tool` | CLI |
+| `library_sdk` | Library / SDK |
+| `other` | Agent proposes; human confirms |
+
+Shown default for convenience: `web_app` — always confirm or change.
+
+### Profiles
+
+After kind is chosen, only that profile’s steps and defaults apply (examples):
+
+| Kind | Typical defaults |
+|------|------------------|
+| `web_app` | NestJS, Next.js, PostgreSQL, Tailwind, Fly.io, Vercel |
+| `api_only` | NestJS, PostgreSQL, Fly.io (no web UI) |
+| `mobile_app` | NestJS, Expo/React Native, PostgreSQL, Fly.io, EAS |
+| `multiplatform` | NestJS + Expo + Next.js + PostgreSQL + Fly/Vercel/EAS |
+
+Monorepo tool, ORM, auth, testing, CI remain **recommend-then-confirm**.
+
+Design system / client–server contracts are **required or N/A** per profile.
 
 ---
 
@@ -106,21 +126,22 @@ Items without a fixed default (monorepo tool, ORM, auth, testing, API style, CI)
 
 Behave like a CLI installer:
 
-1. Show current step name and **default**.
-2. Offer accept default / choose alternative / ask recommendation.
-3. Record choice in `engineering/stack.md` and ADR when material.
-4. Proceed to next step. Do not dump a 20-field form.
+1. **Always start with initiative kind.**
+2. Load the matching profile; skip irrelevant steps.
+3. Show each step’s **default**; offer accept / alternatives / recommend.
+4. Record in `engineering/stack.md` (+ ADR when material).
+5. Do not dump a multi-field form.
 
 Example:
 
 ```text
-Agent: Step 2/7 — Backend framework
-       Default: NestJS
-       [A] Accept  [B] Alternatives  [C] Recommend for our DBP
+Agent: Step 1 — Initiative kind
+       Default: web_app
+       [A] Accept  [B] multiplatform  [C] Recommend from DBP
 
-Human: A
+Human: B
 
-Agent: Recorded backend=nestjs. Next: Frontend (default Next.js)…
+Agent: Profile=multiplatform. Next: repo shape (default monorepo)…
 ```
 
 ---
@@ -134,9 +155,9 @@ Under [`engineering/`](engineering/):
 | `overview.md` | DAP summary |
 | `stack.md` | Chosen stack |
 | `architecture.md` | System architecture |
-| `fe-be-contract.md` | FE↔BE integration rules |
+| `fe-be-contract.md` | Client↔server (web/mobile/desktop↔API) or N/A |
 | `coding-standards.md` | Code style and structure |
-| `design-system.md` | Visual / UI rules |
+| `design-system.md` | Visual / UI rules (or N/A for API/CLI/library) |
 | `deployment.md` | Deploy and environments |
 | `adrs/` | Architecture Decision Records |
 | `open-questions.md` | Unresolved tech questions |
@@ -159,14 +180,15 @@ If a tech choice requires a business decision, stop and use DBP `return-to-dbp`.
 
 ## 10. Quality gates before READY_FOR_DWP
 
-1. Stack choices recorded and human-confirmed.
-2. Architecture overview exists (boundaries clear).
-3. FE↔BE contract exists if both FE and BE are in scope.
-4. Coding standards exist.
-5. Design-system rules exist if UI is in scope (or explicitly N/A).
-6. Deployment baseline exists.
-7. No critical open technical questions blocking scaffolding.
-8. Explicit human approval.
+1. `initiative_kind` chosen and human-confirmed.
+2. Stack choices for that profile recorded and human-confirmed.
+3. Architecture overview exists (boundaries clear).
+4. Client↔server contract exists if clients + API are in scope (or explicitly N/A).
+5. Coding standards exist for chosen surfaces.
+6. Design-system rules exist if UI is in scope (or explicitly N/A).
+7. Deployment / distribution baseline exists for in-scope surfaces.
+8. No critical open technical questions blocking scaffolding.
+9. Explicit human approval.
 
 ---
 
@@ -187,7 +209,7 @@ First recommended DWP plan: **scaffold foundation** (repo layout, apps/packages)
 
 1. Never invent business decisions; escalate to DBP.
 2. Never skip the wizard and silently assume a stack.
-3. Prefer defaults; state them explicitly; wait for accept/override.
+3. Prefer defaults; state them explicitly; wait for accept/override. Never skip `initiative_kind` or assume web.
 4. Recommend undecided items with brief rationale tied to DBP constraints when possible.
 5. Document material choices as ADRs.
 6. Do not start feature coding under the guise of DAP (scaffolding docs/layout only unless human asks).
