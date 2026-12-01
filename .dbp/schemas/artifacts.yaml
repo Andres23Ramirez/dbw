@@ -210,9 +210,32 @@ readiness:
     - approved_decisions
     - requirements
   optional:
+    - mode
+    - adoption_profile
     - known_assumptions
     - known_risks
     - blockers
+
+adoption_audit:
+  type: adoption-audit
+  required:
+    - type
+    - status
+    - adoption_profile
+    - created_at
+    - updated_at
+  optional:
+    - initiative_kind_detected
+    - related_evidence
+    - blockers
+  statuses:
+    - draft
+    - under_review
+    - baseline_approved
+    - superseded
+  adoption_profile:
+    - full
+    - fast
 
 relationships:
   common_link_fields:

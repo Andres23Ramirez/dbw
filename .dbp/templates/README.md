@@ -6,7 +6,7 @@
 
 Copia una plantilla al directorio de estado del proyecto, reemplaza `*-000` por el siguiente ID y completa. No inventar hechos de negocio.
 
-**Convención bilingüe:** cada artefact debe tener secciones `## Español` y `## English` en el mismo archivo. Ver [bilingual-convention.md](bilingual-convention.md).
+**Convención bilingüe:** cada artefacto debe tener secciones `## Español` y `## English` en el mismo archivo. Ver [bilingual-convention.md](bilingual-convention.md).
 
 | Plantilla | Prefijo | Destino típico |
 |-----------|---------|----------------|
@@ -23,6 +23,7 @@ Copia una plantilla al directorio de estado del proyecto, reemplaza `*-000` por 
 | [capability.md](capability.md) | `CAP` | `product/capabilities/` |
 | [feature.md](feature.md) | `FTR` | `product/features/` |
 | [requirement.md](requirement.md) | `REQ` | `requirements/` |
+| [adoption-audit.md](adoption-audit.md) | — | `validation/adoption-audit.md` (adopción brownfield) |
 
 ## English
 
@@ -45,3 +46,4 @@ Copy a template into the appropriate project-state directory, replace `*-000` wi
 | [capability.md](capability.md) | `CAP` | `product/capabilities/` |
 | [feature.md](feature.md) | `FTR` | `product/features/` |
 | [requirement.md](requirement.md) | `REQ` | `requirements/` |
+| [adoption-audit.md](adoption-audit.md) | — | `validation/adoption-audit.md` (brownfield adoption) |

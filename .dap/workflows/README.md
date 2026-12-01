@@ -4,10 +4,11 @@ Conceptual workflows (wizard-style). Not executable CLI yet — agents/humans fo
 
 | Workflow | File |
 |----------|------|
-| Start DAP | [start-dap.md](start-dap.md) |
+| Start DAP (greenfield) | [start-dap.md](start-dap.md) |
+| Audit existing codebase (brownfield) | [audit-existing-codebase.md](audit-existing-codebase.md) |
 | Stack wizard | [stack-wizard.md](stack-wizard.md) |
 | Define architecture | [define-architecture.md](define-architecture.md) |
-| Define FE↔BE contract | [define-contracts.md](define-contracts.md) |
+| Define client↔server contract | [define-contracts.md](define-contracts.md) |
 | Define standards & design | [define-standards.md](define-standards.md) |
 | Define deployment | [define-deployment.md](define-deployment.md) |
 | Validate DAP | [validate-dap.md](validate-dap.md) |

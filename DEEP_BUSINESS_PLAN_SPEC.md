@@ -2,9 +2,9 @@
 
 **Normative specification of the Deep Business Plan (DBP) methodology.**
 
-Version: 0.1  
+Version: 0.2  
 Status: foundational  
-Companion: Deep Work Plan (DWP) — engineering execution layer
+Companion: Deep Architecture Plan (DAP) & Deep Work Plan (DWP)
 
 This document defines *how* DBP works. It is not an implementation of the DBP agent.
 
@@ -557,9 +557,39 @@ The repository is Obsidian-compatible. Obsidian is an interface over Git-backed 
 
 ---
 
+## 28. Existing-Repository Adoption (Brownfield)
+
+DBP also supports integrating into an existing codebase ([`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md), [`.dbp/workflows/adopt-existing-repo.md`](.dbp/workflows/adopt-existing-repo.md)).
+
+### Core rule
+
+> Existing source code is **evidence (`EVD-*`)** of current implementation—never silent proof of approved business intent (`DEC-*`).
+
+### Adoption profiles
+
+Humans choose an `adoption_profile` at the start of adoption:
+
+| Profile | Scope |
+|---------|-------|
+| `full` (recommended) | Deep DAP audit + reverse-engineered DBP baseline (`CAP-*`, `FTR-*`, `REQ-*` backed by `EVD-*`) + targeted business interview for unknowns |
+| `fast` | Deep DAP audit + lightweight DBP baseline (`business/overview.md`, `problem.md`, `customers.md`, `product/mvp.md`) so new work follows `REQ-*` immediately |
+
+### Audit and alignment rules
+
+1. **Non-destructive injection**: Preserve existing `README.md`, `LICENSE`, source code, `.gitignore` entries, and prior `AGENTS.md` instructions.
+2. **Three-bucket diagnosis** (`validation/adoption-audit.md`):
+   - **Keep (Strengths)**: Healthy conventions, tests, architecture, and implemented behaviors that become the official baseline.
+   - **Drift (Inconsistencies)**: Code↔doc contradictions, mixed patterns, hardcoded or conflicting business rules.
+   - **Gaps (Missing)**: Missing business/product definitions (DBP) and missing technical foundation items (DAP).
+3. **Human confirmation before baseline lock**: Inferred `CAP-*` / `FTR-*` / `REQ-*` start as `proposed` and become `approved` / `implemented` only when a human confirms they belong to the intended baseline (distinguishing intentional behavior from accidental tech debt).
+4. **Bounded repo adjustments**: Baseline hygiene files (`AGENTS.md` merge, `.gitignore`, `.env.example`, missing config stubs) may be applied during adoption only after explicit human approval. Substantive code refactors and missing engineering work become the first **DWP** leveling plan.
+
+---
+
 ## Related documents
 
 - [`README.md`](README.md) — template overview
+- [`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md) — existing-repository adoption guide
 - [`AGENTS.md`](AGENTS.md) — repository agent rules
 - [`dbp.yaml`](dbp.yaml) — derived status index
 - [`.dbp/templates/`](.dbp/templates/) — artifact templates

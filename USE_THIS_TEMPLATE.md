@@ -8,6 +8,8 @@
 
 Crear un **repositorio nuevo** para una iniciativa, a partir de este template, sin arrastrar estado de otro proyecto.
 
+> **¿Tu proyecto ya existe y tiene código?** No uses este flujo *greenfield*; usa [`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md) y `scripts/adopt-repo.sh`.
+
 ### Opción A — GitHub Template (recomendado)
 
 1. En GitHub: **Use this template** → *Create a new repository*.
@@ -68,6 +70,8 @@ MIT — ver [`LICENSE`](LICENSE).
 ### Goal
 
 Create a **new repository** for an initiative from this template, without carrying over another project’s state.
+
+> **Already have an existing repository with code?** Do not use this greenfield flow; follow [`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md) and `scripts/adopt-repo.sh`.
 
 ### Option A — GitHub Template (recommended)
 

@@ -2,7 +2,9 @@
 # Update from project-state artifacts under business/, product/, knowledge/,
 # decisions/, changes/, requirements/, and validation/.
 
-version: "0.1"
+version: "0.2"
+mode: greenfield
+adoption_profile: null
 status: initiated
 
 domains:

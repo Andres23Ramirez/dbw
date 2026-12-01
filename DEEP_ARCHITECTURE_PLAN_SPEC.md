@@ -2,7 +2,7 @@
 
 **Normative specification of the Deep Architecture Plan (DAP) methodology.**
 
-Version: 0.1  
+Version: 0.2  
 Status: foundational  
 
 DAP sits between Deep Business Plan (DBP) and Deep Work Plan (DWP):
@@ -201,18 +201,31 @@ Provide:
 - Paths under `engineering/`
 - Instruction: follow **official** DWP docs; do not invent DWP methodology
 
-First recommended DWP plan: **scaffold foundation** (repo layout, apps/packages) before feature `REQ-*` implementation—unless human waives.
+First recommended DWP plan:
+- **Greenfield**: **scaffold foundation** (repo layout, apps/packages) before feature `REQ-*` implementation—unless human waives.
+- **Brownfield**: **leveling / gap-closure plan** (tests, contract alignment, CI, structural debt deferred from `adoption-audit.md`) before or alongside new `REQ-*` features.
 
 ---
 
-## 12. Agent constitution (DAP)
+## 12. Existing-Repository Adoption (Brownfield DAP)
+
+When DBW is integrated into an existing codebase ([`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md), [`.dap/workflows/audit-existing-codebase.md`](.dap/workflows/audit-existing-codebase.md)):
+
+1. **Detect before asking**: Inspect manifests, directory layout, entrypoints, schemas, APIs, UI tokens, tests, CI, and deploy configs first; infer `initiative_kind` and actual stack (*as-is*).
+2. **Wizard becomes As-Is + Gap confirmation**: Present detected choices per profile step so the human confirms what is **official baseline (*keep*)**, what is **accidental drift**, and what is **missing (*gap*)**—instead of asking greenfield defaults from scratch.
+3. **Populate `engineering/*` honestly**: Distinguish implemented reality from target gaps; record `ADR-001` summarizing the adopted baseline when helpful.
+4. **Bounded hygiene adjustments**: With explicit human approval, apply non-invasive baseline hygiene (`AGENTS.md` merge, `.gitignore`, `.env.example`, missing linter/config stubs). Defer substantive code refactors to DWP.
+
+---
+
+## 13. Agent constitution (DAP)
 
 1. Never invent business decisions; escalate to DBP.
 2. Never skip the wizard and silently assume a stack.
 3. Prefer defaults; state them explicitly; wait for accept/override. Never skip `initiative_kind` or assume web.
 4. Recommend undecided items with brief rationale tied to DBP constraints when possible.
 5. Document material choices as ADRs.
-6. Do not start feature coding under the guise of DAP (scaffolding docs/layout only unless human asks).
+6. Do not start feature coding under the guise of DAP (scaffolding docs/layout or human-approved brownfield hygiene only).
 7. Do not rewrite official DWP.
 8. Keep human-iteration DAP docs bilingual (ES+EN); agents use English only.
 9. Never declare `READY_FOR_DWP` with critical blockers or without human approval.
@@ -222,6 +235,7 @@ First recommended DWP plan: **scaffold foundation** (repo layout, apps/packages)
 ## Related
 
 - DBP: [`DEEP_BUSINESS_PLAN_SPEC.md`](DEEP_BUSINESS_PLAN_SPEC.md)
+- Existing-repo adoption: [`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md)
 - DWP official: [deepworkplan.com](https://deepworkplan.com/)
 - Defaults: [`.dap/defaults.yaml`](.dap/defaults.yaml)
 - Workflows: [`.dap/workflows/`](.dap/workflows/)

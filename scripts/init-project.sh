@@ -19,7 +19,9 @@ cat > dbp.yaml <<EOF
 # Update from project-state artifacts under business/, product/, knowledge/,
 # decisions/, changes/, requirements/, and validation/.
 
-version: "0.1"
+version: "0.2"
+mode: greenfield
+adoption_profile: null
 status: initiated
 
 domains:
@@ -57,9 +59,10 @@ cat > engineering/dap.yaml <<EOF
 # Update from engineering/* artifacts.
 
 version: "0.2"
+mode: greenfield
 status: not_started
 
-dbp_version_ref: "0.1"
+dbp_version_ref: "0.2"
 
 wizard:
   status: not_started
@@ -93,6 +96,10 @@ chosen:
   backend_deploy: null
   frontend_deploy: null
   mobile_distribution: null
+  desktop_distribution: null
+  cli_runtime: null
+  package_language: null
+  packaging: null
 EOF
 
 # Light touch on overview: ensure initiative name appears in English summary note area without inventing business facts.

@@ -39,3 +39,4 @@ precondition:
 notes:
   - DAP does not rewrite official DWP.
   - Feature coding belongs to DWP after READY_FOR_DWP.
+  - In brownfield adoption (mode: brownfield), STACK_WIZARD runs as an as-is discovery + gap confirmation wizard via audit-existing-codebase before converging onto VALIDATING -> READY_FOR_DWP.

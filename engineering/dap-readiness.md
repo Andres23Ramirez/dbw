@@ -1,7 +1,7 @@
 ---
 type: dap-handoff-contract
-dap_version: "0.1"
-dbp_version: "0.1"
+dap_version: "0.2"
+dbp_version: "0.2"
 status: not_ready
 created_at: 2026-09-12
 updated_at: 2026-09-12
@@ -30,7 +30,7 @@ Valores: `not_ready` | `ready_for_dwp` | `handed_off_to_dwp`
 | `initiative_kind` elegido | _No_ |
 | Stack confirmado | _No_ |
 | Arquitectura documentada | _No_ |
-| Contrato FE↔BE o N/A | _No_ |
+| Contrato cliente↔servidor o N/A | _No_ |
 | Estándares de código | _No_ |
 | Design system o N/A | _No_ |
 | Deploy baseline | _No_ |
@@ -79,7 +79,7 @@ Values: `not_ready` | `ready_for_dwp` | `handed_off_to_dwp`
 | `initiative_kind` chosen | _No_ |
 | Stack confirmed | _No_ |
 | Architecture documented | _No_ |
-| FE↔BE contract or N/A | _No_ |
+| Client↔server contract or N/A | _No_ |
 | Coding standards | _No_ |
 | Design system or N/A | _No_ |
 | Deploy baseline | _No_ |

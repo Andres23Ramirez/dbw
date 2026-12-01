@@ -1,6 +1,6 @@
 # Deep Business Work Template
 
-Plantilla reutilizable para GitHub (**Use this template** → renombrar → init). Une tres metodologías complementarias:
+Plantilla reutilizable para GitHub (**iniciativas nuevas** con *Use this template* o **repositorios existentes** con [`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md)). Une tres metodologías complementarias:
 
 1. **Deep Business Plan (DBP)** — descubrimiento y definición de negocio/producto  
 2. **Deep Architecture Plan (DAP)** — stack, arquitectura, contratos y estándares *antes* de codear features  
@@ -214,7 +214,7 @@ Solo después de DBP validado + aprobación humana + `READY_FOR_DEVELOPMENT` / h
 
 ## Primeros pasos (Getting Started)
 
-### 1. Usar la plantilla
+### 1A. Iniciativa nueva (usar la plantilla)
 
 Guía completa: [`USE_THIS_TEMPLATE.md`](USE_THIS_TEMPLATE.md) (versión del framework: [`TEMPLATE_VERSION`](TEMPLATE_VERSION)).
 
@@ -223,6 +223,21 @@ Guía completa: [`USE_THIS_TEMPLATE.md`](USE_THIS_TEMPLATE.md) (versión del fra
 3. Empieza DBP.
 
 En esta fase **no** hay stack técnico elegido ni agente DBP automatizado: el proceso se ejecuta con humanos + asistentes siguiendo las reglas. Licencia: [`LICENSE`](LICENSE) (MIT).
+
+### 1B. Integrar en un repositorio ya existente (*brownfield*)
+
+Guía completa y prompt para el agente: [`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md).
+
+1. Instala el framework sin sobrescribir tu `README.md`, `LICENSE`, código ni tu `AGENTS.md` actual:
+   ```bash
+   cd /ruta/a/tu-repo-existente
+   curl -fsSL https://raw.githubusercontent.com/Andres23Ramirez/dbw/main/scripts/adopt-repo.sh | bash -s -- . "Nombre del proyecto"
+   ```
+   *(O desde un clon local de este template: `./scripts/adopt-repo.sh /ruta/a/tu-repo-existente "Nombre del proyecto"`).*
+2. Abre tu agente de código y ejecuta [`.dbp/workflows/adopt-existing-repo.md`](.dbp/workflows/adopt-existing-repo.md):
+   - Elige perfil **`full`** (reconstruye DAP + inventario `REQ-*` y negocio) o **`fast`** (auditoría DAP profunda + DBP ligero para empezar a usar `REQ-*` en lo nuevo).
+   - El agente audita el código y documenta en `validation/adoption-audit.md` **qué tiene bien**, **qué inconsistencias hay** y **qué falta**.
+   - Tras tu aprobación, aplica ajustes base seguros (`AGENTS.md`, `.gitignore`, `.env.example`) y deja cambios mayores de código listos como primer plan de nivelación para **DWP**.
 
 ### 2. Leer las reglas base
 
@@ -290,7 +305,8 @@ engineering/    → fundación DAP (stack, arquitectura, …)
 
 | Recurso | Ruta / URL |
 |---------|------------|
-| Usar plantilla | [`USE_THIS_TEMPLATE.md`](USE_THIS_TEMPLATE.md) |
+| Usar plantilla (nuevo repo) | [`USE_THIS_TEMPLATE.md`](USE_THIS_TEMPLATE.md) |
+| Adoptar en repo existente | [`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md) |
 | Versión template | [`TEMPLATE_VERSION`](TEMPLATE_VERSION) |
 | Spec DBP | [`DEEP_BUSINESS_PLAN_SPEC.md`](DEEP_BUSINESS_PLAN_SPEC.md) |
 | Spec DAP | [`DEEP_ARCHITECTURE_PLAN_SPEC.md`](DEEP_ARCHITECTURE_PLAN_SPEC.md) |
@@ -492,7 +508,7 @@ Only after validated DBP + human approval + `READY_FOR_DEVELOPMENT` / handoff. U
 
 ## Getting Started
 
-### 1. Use the template
+### 1A. New initiative (use the template)
 
 Full guide: [`USE_THIS_TEMPLATE.md`](USE_THIS_TEMPLATE.md) (framework version: [`TEMPLATE_VERSION`](TEMPLATE_VERSION)).
 
@@ -501,6 +517,21 @@ Full guide: [`USE_THIS_TEMPLATE.md`](USE_THIS_TEMPLATE.md) (framework version: [
 3. Start DBP.
 
 This phase has **no** chosen tech stack and **no** automated DBP agent—you run the process with humans + assistants following the rules. License: [`LICENSE`](LICENSE) (MIT).
+
+### 1B. Integrate into an existing repository (*brownfield*)
+
+Full guide and copy-paste agent prompt: [`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md).
+
+1. Install the framework non-destructively (never overwrites `README.md`, `LICENSE`, source code, or existing `AGENTS.md`):
+   ```bash
+   cd /path/to/your-existing-repo
+   curl -fsSL https://raw.githubusercontent.com/Andres23Ramirez/dbw/main/scripts/adopt-repo.sh | bash -s -- . "Project Name"
+   ```
+   *(Or from a local clone of this template: `./scripts/adopt-repo.sh /path/to/your-existing-repo "Project Name"`).*
+2. Open your coding agent and run [`.dbp/workflows/adopt-existing-repo.md`](.dbp/workflows/adopt-existing-repo.md):
+   - Pick **`full`** (reconstructs DAP + `REQ-*` inventory + business gaps) or **`fast`** (deep DAP audit + lightweight DBP baseline so new work uses `REQ-*` immediately).
+   - The agent audits your codebase and fills `validation/adoption-audit.md` (**what works well**, **drift/inconsistencies**, and **missing gaps**).
+   - With your approval, it applies bounded baseline hygiene (`AGENTS.md`, `.gitignore`, `.env.example`) and hands larger code leveling work to **DWP**.
 
 ### 2. Read the base rules
 
@@ -568,7 +599,8 @@ engineering/    → DAP foundation (stack, architecture, …)
 
 | Resource | Path / URL |
 |----------|------------|
-| Use this template | [`USE_THIS_TEMPLATE.md`](USE_THIS_TEMPLATE.md) |
+| Use this template (new repo) | [`USE_THIS_TEMPLATE.md`](USE_THIS_TEMPLATE.md) |
+| Adopt in existing repo | [`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md) |
 | Template version | [`TEMPLATE_VERSION`](TEMPLATE_VERSION) |
 | DBP spec | [`DEEP_BUSINESS_PLAN_SPEC.md`](DEEP_BUSINESS_PLAN_SPEC.md) |
 | DAP spec | [`DEEP_ARCHITECTURE_PLAN_SPEC.md`](DEEP_ARCHITECTURE_PLAN_SPEC.md) |

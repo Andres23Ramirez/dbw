@@ -4,7 +4,8 @@ Conceptual workflow specifications (not executable automation yet).
 
 | Workflow | File |
 |----------|------|
-| Init project (from template) | [init-project.md](init-project.md) |
+| Init project (greenfield from template) | [init-project.md](init-project.md) |
+| Adopt existing repo (brownfield with code) | [adopt-existing-repo.md](adopt-existing-repo.md) |
 | Start DBP | [start-dbp.md](start-dbp.md) |
 | Discovery | [discovery.md](discovery.md) |
 | Validate | [validate.md](validate.md) |

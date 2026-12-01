@@ -58,3 +58,4 @@ change_transitions:
 notes:
   - Pivot is a change_type, not a permanent primary state.
   - dbp.yaml mirrors status as a derived index.
+  - Brownfield adoption enters via adopt-existing-repo (mode: brownfield, adoption_profile: full | fast) and converges onto VALIDATING -> READY_FOR_DEVELOPMENT once baseline gaps are resolved or accepted by humans.

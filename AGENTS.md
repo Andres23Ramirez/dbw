@@ -9,6 +9,8 @@ When Deep Work Plan (DWP) onboarding is run later, **merge** engineering convent
 
 New initiatives from this GitHub template: follow [`USE_THIS_TEMPLATE.md`](USE_THIS_TEMPLATE.md) and [`.dbp/workflows/init-project.md`](.dbp/workflows/init-project.md) before `start-dbp`.
 
+Existing repositories adopting this framework (*brownfield*): follow [`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md) and [`.dbp/workflows/adopt-existing-repo.md`](.dbp/workflows/adopt-existing-repo.md).
+
 ---
 
 ## Core principle
@@ -142,6 +144,18 @@ Severity: `critical` | `warning` | `info`. Critical may block readiness.
 2. Run DAP wizard and foundation docs → [`engineering/dap-readiness.md`](engineering/dap-readiness.md).
 3. Hand off to official DWP → [`.dap/workflows/handoff-to-dwp.md`](.dap/workflows/handoff-to-dwp.md).
 4. If engineering needs a business decision, follow return-to-dbp workflows.
+
+---
+
+## Existing-repo adoption (brownfield)
+
+When integrating DBW into a repository that already contains code ([`ADOPT_EXISTING_REPO.md`](ADOPT_EXISTING_REPO.md), [`.dbp/workflows/adopt-existing-repo.md`](.dbp/workflows/adopt-existing-repo.md)):
+
+1. **Non-destructive install**: Never overwrite existing project `README.md`, `LICENSE`, source code, or prior `AGENTS.md` (preserve prior rules and merge cleanly).
+2. **Code is evidence (`EVD-*`), not silent business approval (`DEC-*`)**: Observe technical *as-is* state for DAP (`engineering/`) and extract product/requirement proposals for DBP, but require human confirmation before treating inferred behavior as approved product/business reality.
+3. **Choose adoption profile first**: `full` (reconstructs DAP + DBP `CAP-*/FTR-*/REQ-*` baseline + business gaps) or `fast` (deep DAP audit + lightweight DBP summary so new work uses `REQ-*` immediately).
+4. **Audit before adjusting**: Record what works well (*keep*), inconsistencies (*drift*), and missing pieces (*gaps*) in `validation/adoption-audit.md` (template: [`.dbp/templates/adoption-audit.md`](.dbp/templates/adoption-audit.md)).
+5. **Bounded baseline adjustments**: Optional baseline hygiene fixes (`AGENTS.md`, `.gitignore`, `.env.example`, missing baseline configs) require explicit human approval. Defer substantive code refactors and feature gaps to **DWP** plans.
 ---
 
 ## Change and Git
